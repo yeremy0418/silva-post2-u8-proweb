@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Estudiantes – Gestión Académica</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand">🎓 Gestión Académica</div>
+    <div class="nav-links">
+        <a th:href="@{/cursos}">Cursos</a>
+        <a th:href="@{/estudiantes}" class="active">Estudiantes</a>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <h1>👩‍🎓 Estudiantes</h1>
+        <a th:href="@{/estudiantes/nuevo}" class="btn btn-primary">+ Nuevo Estudiante</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(estudiantes)}" class="empty-state">
+        <p>No hay estudiantes registrados. <a th:href="@{/estudiantes/nuevo}">Agrega el primero</a>.</p>
+    </div>
+
+    <table th:unless="${#lists.isEmpty(estudiantes)}" class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Correo</th>
+                <th>Cursos inscritos</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="est, stat : ${estudiantes}">
+                <td th:text="${stat.count}">1</td>
+                <td th:text="${est.nombre}">Nombre</td>
+                <td th:text="${est.apellido}">Apellido</td>
+                <td th:text="${est.correo}">correo@mail.com</td>
+                <td>
+                    <span th:if="${#sets.isEmpty(est.cursos)}" class="muted">–</span>
+                    <div th:unless="${#sets.isEmpty(est.cursos)}" class="student-chips">
+                        <span th:each="c : ${est.cursos}" class="chip chip-blue" th:text="${c.nombre}">Curso</span>
+                    </div>
+                </td>
+                <td>
+                    <a th:href="@{/estudiantes/{id}/editar(id=${est.id})}" class="btn btn-sm btn-secondary">Editar</a>
+                    <form th:action="@{/estudiantes/{id}/eliminar(id=${est.id})}" method="post"
+                          style="display:inline;"
+                          onsubmit="return confirm('¿Eliminar estudiante?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+
+</body>
+</html>

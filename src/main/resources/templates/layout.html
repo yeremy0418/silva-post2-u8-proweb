@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Gestión Académica</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand">🎓 Gestión Académica</div>
+    <div class="nav-links">
+        <a th:href="@{/cursos}">Cursos</a>
+        <a th:href="@{/estudiantes}">Estudiantes</a>
+    </div>
+</nav>
+
+<main class="container">
+    <th:block th:fragment="content">
+        <!-- Content goes here -->
+    </th:block>
+</main>
+
+</body>
+</html>

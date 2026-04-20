@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Cursos – Gestión Académica</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand">🎓 Gestión Académica</div>
+    <div class="nav-links">
+        <a th:href="@{/cursos}" class="active">Cursos</a>
+        <a th:href="@{/estudiantes}">Estudiantes</a>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <h1>📚 Cursos</h1>
+        <a th:href="@{/cursos/nuevo}" class="btn btn-primary">+ Nuevo Curso</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(cursos)}" class="empty-state">
+        <p>No hay cursos registrados. <a th:href="@{/cursos/nuevo}">Crea el primero</a>.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(cursos)}" class="card-grid">
+        <div th:each="curso : ${cursos}" class="card">
+            <div class="card-header">
+                <h3 th:text="${curso.nombre}">Nombre del curso</h3>
+                <span class="badge" th:text="${curso.creditos} + ' créditos'">3 créditos</span>
+            </div>
+            <div class="card-body">
+                <p class="students-count">
+                    👥 <strong th:text="${#sets.size(curso.estudiantes)}">0</strong> estudiante(s) inscrito(s)
+                </p>
+                <div th:if="${not #sets.isEmpty(curso.estudiantes)}" class="student-chips">
+                    <span th:each="est : ${curso.estudiantes}" class="chip"
+                          th:text="${est.nombre} + ' ' + ${est.apellido}">Estudiante</span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a th:href="@{/cursos/{id}/inscribir(id=${curso.id})}" class="btn btn-sm btn-success">Gestionar inscripciones</a>
+                <a th:href="@{/cursos/{id}/editar(id=${curso.id})}" class="btn btn-sm btn-secondary">Editar</a>
+                <form th:action="@{/cursos/{id}/eliminar(id=${curso.id})}" method="post"
+                      onsubmit="return confirm('¿Eliminar curso?');" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

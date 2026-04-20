@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Inscripciones – Gestión Académica</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand">🎓 Gestión Académica</div>
+    <div class="nav-links">
+        <a th:href="@{/cursos}" class="active">Cursos</a>
+        <a th:href="@{/estudiantes}">Estudiantes</a>
+    </div>
+</nav>
+
+<main class="container">
+    <div class="page-header">
+        <h1>🎓 Inscripciones: <span th:text="${curso.nombre}">Curso</span></h1>
+        <a th:href="@{/cursos}" class="btn btn-secondary">← Volver</a>
+    </div>
+
+    <div class="two-col">
+
+        <!-- Estudiantes inscritos -->
+        <div class="card">
+            <div class="card-header">
+                <h3>✅ Inscritos (<span th:text="${#sets.size(curso.estudiantes)}">0</span>)</h3>
+            </div>
+            <div class="card-body">
+                <p th:if="${#sets.isEmpty(curso.estudiantes)}" class="muted">No hay estudiantes inscritos.</p>
+                <div th:unless="${#sets.isEmpty(curso.estudiantes)}">
+                    <div th:each="est : ${curso.estudiantes}" class="student-row">
+                        <span th:text="${est.nombre} + ' ' + ${est.apellido} + ' (' + ${est.correo} + ')'">Nombre</span>
+                        <form th:action="@{/cursos/{cid}/desinscribir/{eid}(cid=${curso.id},eid=${est.id})}"
+                              method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Desinscribir este estudiante?');">
+                                Quitar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estudiantes disponibles para inscribir -->
+        <div class="card">
+            <div class="card-header">
+                <h3>📋 Disponibles para inscribir</h3>
+            </div>
+            <div class="card-body">
+                <div th:each="est : ${estudiantes}">
+                    <!-- Solo mostrar los que NO están ya inscritos -->
+                    <div th:unless="${curso.estudiantes.contains(est)}" class="student-row">
+                        <span th:text="${est.nombre} + ' ' + ${est.apellido}">Nombre</span>
+                        <form th:action="@{/cursos/{cid}/inscribir/{eid}(cid=${curso.id},eid=${est.id})}"
+                              method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-sm btn-success">Inscribir</button>
+                        </form>
+                    </div>
+                </div>
+                <p th:if="${#lists.isEmpty(estudiantes)}" class="muted">
+                    No hay estudiantes. <a th:href="@{/estudiantes/nuevo}">Crea uno primero</a>.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>
