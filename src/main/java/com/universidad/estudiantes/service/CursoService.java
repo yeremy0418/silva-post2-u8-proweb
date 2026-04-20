@@ -23,6 +23,13 @@ public class CursoService {
         return cursoRepo.findAllConEstudiantes();
     }
 
+    public List<Curso> listarTodos(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            return listarTodos();
+        }
+        return cursoRepo.findByNombreContainingConEstudiantes(nombre.trim());
+    }
+
     public Curso buscarPorId(Long id) {
         return cursoRepo.findByIdConEstudiantes(id)
                 .orElseThrow(() -> new RuntimeException("Curso no encontrado: " + id));

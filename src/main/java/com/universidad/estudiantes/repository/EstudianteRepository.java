@@ -15,6 +15,12 @@ public interface EstudianteRepository extends JpaRepository<Estudiante, Long> {
     @Query("SELECT DISTINCT e FROM Estudiante e LEFT JOIN FETCH e.cursos")
     List<Estudiante> findAllConCursos();
 
+        @Query("SELECT DISTINCT e FROM Estudiante e LEFT JOIN FETCH e.cursos " +
+            "WHERE LOWER(e.nombre) LIKE LOWER(CONCAT('%', :criterio, '%')) " +
+            "OR LOWER(e.apellido) LIKE LOWER(CONCAT('%', :criterio, '%')) " +
+            "OR LOWER(e.correo) LIKE LOWER(CONCAT('%', :criterio, '%'))")
+        List<Estudiante> buscarConCursos(@Param("criterio") String criterio);
+
     @Query("SELECT DISTINCT e FROM Estudiante e LEFT JOIN FETCH e.cursos WHERE e.id = :id")
     Optional<Estudiante> findByIdConCursos(@Param("id") Long id);
 

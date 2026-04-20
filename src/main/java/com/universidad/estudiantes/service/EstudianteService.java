@@ -19,6 +19,13 @@ public class EstudianteService {
         return estudianteRepo.findAllConCursos();
     }
 
+    public List<Estudiante> listarTodos(String criterio) {
+        if (criterio == null || criterio.isBlank()) {
+            return listarTodos();
+        }
+        return estudianteRepo.buscarConCursos(criterio.trim());
+    }
+
     public Estudiante buscarPorId(Long id) {
         return estudianteRepo.findByIdConCursos(id)
                 .orElseThrow(() -> new RuntimeException("Estudiante no encontrado: " + id));

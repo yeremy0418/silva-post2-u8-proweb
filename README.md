@@ -9,6 +9,13 @@
 Sistema de gestión académica que implementa una relación **@ManyToMany** bidireccional
 entre las entidades `Curso` y `Estudiante` usando **Spring Data JPA + Hibernate + MySQL**.
 
+## Funcionalidad
+
+- Listado de cursos con estudiantes inscritos.
+- Inscripción y desinscripción de estudiantes en cursos.
+- Listado de estudiantes con sus cursos asociados.
+- Búsqueda por criterio adicional con `q` en cursos y estudiantes.
+
 ---
 
 ## Diagrama ER
@@ -116,9 +123,11 @@ Hibernate creará las tablas automáticamente (`ddl-auto=update`).
 |---|---|
 | http://localhost:8080/ | Redirige a /cursos |
 | http://localhost:8080/cursos | Listado de cursos con estudiantes inscritos |
+| http://localhost:8080/cursos?q=java | Buscar cursos por nombre |
 | http://localhost:8080/cursos/nuevo | Crear nuevo curso |
 | http://localhost:8080/cursos/{id}/inscribir | Gestionar inscripciones del curso |
 | http://localhost:8080/estudiantes | Listado de estudiantes con sus cursos |
+| http://localhost:8080/estudiantes?q=ana | Buscar estudiantes por nombre, apellido o correo |
 | http://localhost:8080/estudiantes/nuevo | Crear nuevo estudiante |
 
 ---
@@ -147,4 +156,26 @@ SELECT * FROM curso_estudiante;
 git commit -m "feat: agrega entidad Curso con @ManyToMany y @JoinTable"
 git commit -m "feat: configura relación bidireccional y helper methods"
 git commit -m "feat: agrega CursoController y vistas de inscripción"
+```
+
+## Capturas
+
+### Crear curso
+
+![Crear curso](capturas/CrearCurso.png)
+
+### Lista de cursos
+
+![Lista de cursos](capturas/ListaCursos.png)
+
+### Inscribir estudiante
+
+![Inscribir estudiante](capturas/InscribirEst.png)
+
+### Tabla curso_estudiante en MySQL
+
+Pendiente de agregar captura de Workbench con el resultado de:
+
+```sql
+SELECT * FROM curso_estudiante;
 ```

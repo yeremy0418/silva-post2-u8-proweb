@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
 
 @Controller
 @RequestMapping("/cursos")
@@ -22,8 +23,10 @@ public class CursoController {
     }
 
     @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("cursos", cursoService.listarTodos());
+    public String listar(@RequestParam(required = false) String q, Model model) {
+        List<Curso> cursos = cursoService.listarTodos(q);
+        model.addAttribute("cursos", cursos);
+        model.addAttribute("q", q);
         return "cursos/lista";
     }
 

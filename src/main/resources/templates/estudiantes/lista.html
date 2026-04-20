@@ -22,6 +22,13 @@
         <a th:href="@{/estudiantes/nuevo}" class="btn btn-primary">+ Nuevo Estudiante</a>
     </div>
 
+    <form class="search-bar" th:action="@{/estudiantes}" method="get">
+        <input type="text" name="q" class="form-control" placeholder="Buscar por nombre, apellido o correo"
+               th:value="${q}">
+        <button type="submit" class="btn btn-secondary">Buscar</button>
+        <a th:if="${q != null and !#strings.isEmpty(q)}" th:href="@{/estudiantes}" class="btn btn-secondary">Limpiar</a>
+    </form>
+
     <div th:if="${#lists.isEmpty(estudiantes)}" class="empty-state">
         <p>No hay estudiantes registrados. <a th:href="@{/estudiantes/nuevo}">Agrega el primero</a>.</p>
     </div>
